@@ -3,7 +3,7 @@ services:
     name: auto-blog
     runtime: python
     plan: starter
-    buildCommand: pip install -r requirements.txt
+    buildCommand: python -m pip install --upgrade pip setuptools wheel && python -m pip install -r requirements.txt
     startCommand: python app.py
     healthCheckPath: /healthz
     disk:
