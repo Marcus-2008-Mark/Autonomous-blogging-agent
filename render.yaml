@@ -11,6 +11,12 @@ services:
       mountPath: /var/data
       sizeGB: 1
     envVars:
+      - key: RENDER
+        value: true
+      - key: DASHBOARD_ONLY
+        value: false
+      - key: AUTO_OPEN_BROWSER
+        value: false
       - key: DATA_DIR
         value: /var/data
       - key: POSTING_TIMEZONE
