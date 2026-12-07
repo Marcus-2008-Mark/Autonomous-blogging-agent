@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080b17">
+  <meta name="agent-csrf-token" content="{{ csrf_token }}">
+  <title>AutoBlog / Command Center</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='dashboard.css') }}">
+</head>
+<body>
+  <div class="shell">
+    <aside class="sidebar">
+      <a class="brand" href="/" aria-label="AutoBlog home"><span class="brand-mark">AB<span>+</span></span><span>Auto<span class="accent">Blog</span></span></a>
+      <div class="side-label">WORKSPACE</div>
+      <div class="nav-item active"><span class="nav-icon">◈</span> Command center</div>
+      <div class="nav-item"><span class="nav-icon">◷</span> Publishing schedule</div>
+      <div class="sidebar-bottom">
+        <div class="system-card"><span class="status-dot"></span><span>System monitor</span><strong id="system-monitor-state">CHECKING</strong></div>
+        <div class="user-card"><div class="avatar">AD</div><div><strong>Administrator</strong><small>Publishing owner</small></div>
+          <form method="post" action="{{ url_for('logout') }}">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+            <button class="logout-button" type="submit" aria-label="Sign out" title="Sign out">↗</button>
+          </form>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <div class="breadcrumb">Workspace <span>/</span> <strong>Command center</strong></div>
+        <div class="topbar-right"><span class="live-pill"><i></i> <span id="system-live-label">CHECKING</span></span><span id="clock" class="clock">--:--</span></div>
+      </header>
+
+      <section class="page-heading">
+        <div><p class="eyebrow"><span id="today-label">YOUR PUBLISHING OVERVIEW</span></p><h1>Command center<span class="accent">.</span></h1>
+          <p class="muted">Your content operation at a glance. Updates automatically.</p></div>
+        <div class="timezone-chip"><span>◷</span> <span id="timezone">Loading timezone</span></div>
+      </section>
+
+      <section class="metrics-grid" aria-label="Publishing statistics">
+        <article class="metric-card"><div class="metric-top"><span>Published today</span><span class="metric-icon purple">↗</span></div><div class="metric-value"><strong id="published-today">—</strong><span id="daily-target">/ 3 target</span></div><div class="progress-track"><div id="daily-progress" class="progress-fill"></div></div><small>Daily publishing goal</small></article>
+        <article class="metric-card"><div class="metric-top"><span>All-time articles</span><span class="metric-icon blue">▤</span></div><div class="metric-value"><strong id="published-total">—</strong></div><div class="metric-note">Unique topics published</div><small>Duplicates automatically blocked</small></article>
+        <article class="metric-card"><div class="metric-top"><span>Next publish</span><span class="metric-icon cyan">◷</span></div><div class="metric-value"><strong id="next-run">—</strong></div><div id="next-run-date" class="metric-note">Calculating next slot</div><small id="next-run-zone">Scheduled publishing</small></article>
+      </section>
+
+      <section class="content-grid">
+        <article class="panel schedule-panel">
+          <div class="panel-heading"><div><p class="eyebrow">AUTOMATION</p><h2>Today's schedule</h2></div><span class="subtle-tag">3 DAILY SLOTS</span></div>
+          <div id="schedule-list" class="schedule-list"><div class="loading-state">Loading your schedule…</div></div>
+        </article>
+        <article class="panel health-panel">
+          <div class="panel-heading"><div><p class="eyebrow">LIVE TELEMETRY</p><h2>System health</h2></div><span class="pulse-icon">⌁</span></div>
+          <div class="health-row"><span><i id="scheduler-health-dot" class="health-dot offline"></i> Scheduler</span><strong id="scheduler-health">CHECKING</strong></div>
+          <div class="health-row"><span><i class="health-dot"></i> Duplicate guard</span><strong>ACTIVE</strong></div>
+          <div class="health-row"><span><i class="health-dot"></i> External citations</span><strong>INLINE</strong></div>
+          <div class="next-card"><span>NEXT AUTOMATION</span><strong id="next-run-full">Waiting for schedule data</strong><small>All times shown in your configured timezone</small></div>
+        </article>
+      </section>
+
+      <section class="panel agent-panel">
+        <div class="panel-heading">
+          <div><p class="eyebrow">LEARNING FROM RUN HISTORY</p><h2>Editorial operations agent</h2></div>
+          <span class="agent-mode"><i></i> GROQ AI · PERMISSIONED</span>
+        </div>
+        <p id="agent-summary" class="agent-summary">Analyzing recent run history…</p>
+        <div class="agent-stats">
+          <div><strong id="agent-success-rate">—</strong><small>30-DAY SUCCESS</small></div>
+          <div><strong id="agent-run-count">—</strong><small>COMPLETED RUNS</small></div>
+          <div><strong id="agent-failure-count">—</strong><small>UNSUCCESSFUL</small></div>
+        </div>
+        <div class="agent-columns">
+          <div><h3>Recommendations</h3><div id="agent-recommendations" class="agent-recommendations"><p class="loading-state">Waiting for report…</p></div></div>
+          <div><h3>Patterns observed</h3><div id="agent-patterns" class="agent-patterns"><p class="loading-state">Learning from completed runs</p></div></div>
+        </div>
+        <div class="agent-chat">
+          <h3>Talk to your agent</h3>
+          <div id="agent-chat-history" class="agent-chat-history" aria-live="polite">
+            <p class="chat-welcome">Ask for a sports-news report, recommendations, a schedule or target change, or explicitly ask it to publish a sports article.</p>
+          </div>
+          <form id="agent-chat-form" class="agent-chat-form">
+            <label class="sr-only" for="agent-chat-input">Message your editorial agent</label>
+            <input id="agent-chat-input" type="text" maxlength="2000" autocomplete="off" placeholder="Ask your agent to review performance or publish a sports story…" required>
+            <button id="agent-chat-send" type="submit">Send <span aria-hidden="true">→</span></button>
+          </form>
+          <p id="agent-chat-status" class="agent-chat-status">Publishing is automatic only when you explicitly ask. Sports sources, duplicate checks, and the 3/day hard cap remain enforced.</p>
+        </div>
+        <p class="agent-disclaimer">The Groq agent remembers this chat, saved notes, and publishing history. Server-side permissions restrict its actions; it cannot execute arbitrary code or exceed the daily publishing cap.</p>
+      </section>
+
+      <section class="panel activity-panel">
+        <div class="panel-heading"><div><p class="eyebrow">CONTENT PIPELINE</p><h2>Recent activity</h2></div><span id="last-updated" class="last-updated">Updating…</span></div>
+        <div class="table-wrap">
+          <table><thead><tr><th>ARTICLE / TOPIC</th><th>SCHEDULED</th><th>STATUS</th><th>DETAILS</th></tr></thead>
+            <tbody id="activity-rows"><tr><td colspan="4" class="empty-cell">Waiting for the first scheduled run.</td></tr></tbody>
+          </table>
+        </div>
+      </section>
+      <footer class="footer"><span>AutoBlog <span class="accent">/</span> Admin</span><span>Secure session <i class="status-dot"></i></span></footer>
+    </main>
+  </div>
+  <script src="{{ url_for('static', filename='dashboard.js') }}" defer></script>
+</body>
+</html>

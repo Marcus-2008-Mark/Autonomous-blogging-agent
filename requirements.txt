@@ -1,0 +1,11 @@
+APScheduler>=3.11,<4
+cloudinary>=1.40,<2
+Flask>=3.1,<4
+google-api-python-client>=2.150,<3
+google-auth-oauthlib>=1.2,<2
+openai>=1.50,<3
+Pillow>=11,<13
+python-dotenv>=1.0,<2
+requests>=2.32,<3
+tzdata>=2025.2
+waitress>=3.0,<4

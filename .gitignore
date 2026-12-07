@@ -1,0 +1,27 @@
+# Ignore specific Google/Firebase client secret JSON files
+client_secret.json
+credentials.json
+google-services.json
+
+# Ignore any JSON files containing API keys or config secrets
+*secret*.json
+config.json
+daily_post_state.json
+daily_post_state.json.tmp
+blogger_token.json
+data/
+token.pickle
+*.sqlite3
+*.sqlite3-shm
+*.sqlite3-wal
+.venv/
+__pycache__/
+*.py[cod]
+temp_img.jpg
+trends.json
+
+# Ignore standard environment variable files where API keys are stored
+.env
+.env.local
+.env.development.local
+.env.production.local
